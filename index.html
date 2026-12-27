@@ -12,11 +12,11 @@
 
 <title>Digital Tasbeeh (MHS) 📿</title>
 
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 
-<link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./styles.css">
 
 </head>
 <body>
@@ -28,7 +28,7 @@
   <section class="auth-card">
 
     <div class="auth-top-actions"><button id="themeToggleAuth" class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme">☀️</button></div>
-    <div class="logo"><img src="/icons/icon-192.png" alt="MHS Digital Tasbeeh app icon"></div>
+    <div class="logo"><img src="./icons/icon-192.png" alt="MHS Digital Tasbeeh app icon"></div>
     <h1>Digital Tasbeeh</h1>
     <p class="sub">Your dhikr counter — synced to your account, saved in the cloud.</p>
 
@@ -76,7 +76,7 @@
 <main id="appView" class="app-wrap" hidden>
 
   <header class="topbar">
-    <div class="brand"><img class="brand-icon" src="/icons/icon-192.png" alt=""> Digital Tasbeeh</div>
+    <div class="brand"><img class="brand-icon" src="./icons/icon-192.png" alt=""> Digital Tasbeeh</div>
 
     <div class="userbox">
       <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme">☀️</button>
@@ -320,18 +320,18 @@
 </main>
 
 <!-- FIREBASE -->
-<script src="/firebase-config.js"></script>
+<script src="./firebase-config.js"></script>
 
 <!-- MAIN APPLICATION -->
-<script src="/app.js"></script>
-<script type="module" src="/game.js"></script>
+<script src="./app.js"></script>
+<script type="module" src="./game.js"></script>
 
 <!-- SERVICE WORKER REGISTRATION -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
 
-    navigator.serviceWorker.register("/service-worker.js")
+    navigator.serviceWorker.register("./service-worker.js")
       .then((registration) => {
         console.log("Digital Tasbeeh Service Worker registered:", registration.scope);
       })
