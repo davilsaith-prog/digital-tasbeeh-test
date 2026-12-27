@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tasbeeh_theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
+<title>Digital Tasbeeh (MHS) 📿</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- AUTH VIEW -->
+<main id="authView" class="auth-wrap">
+  <section class="auth-card">
+
+    <div class="auth-top-actions"><button id="themeToggleAuth" class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme">☀️</button></div>
+    <div class="logo"><img src="/icons/icon-192.png" alt="MHS Digital Tasbeeh app icon"></div>
+    <h1>Digital Tasbeeh</h1>
+    <p class="sub">Your dhikr counter — synced to your account, saved in the cloud.</p>
+
+    <div class="tabs" role="tablist">
+      <button id="tabSignIn" class="tab active" type="button">Sign In</button>
+      <button id="tabSignUp" class="tab" type="button">Sign Up</button>
+    </div>
+
+    <form id="authForm" novalidate>
+      <label id="nameField" hidden>Name
+        <input id="authName" type="text" placeholder="Your name" autocomplete="name">
+      </label>
+
+      <label>Email
+        <input id="authEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+
+      <label>Password
+        <input id="authPassword" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </label>
+
+      <p id="authError" class="error" hidden></p>
+      <button id="authSubmit" class="btn primary big" type="submit">Sign In</button>
+    </form>
+
+    <div class="divider"><span>or</span></div>
+
+    <button id="googleBtn" class="btn big google" type="button">
+      <span class="g">G</span> Continue with Google
+    </button>
+
+    <button id="demoBtn" class="btn big ghost" type="button">
+      ▶ Continue in Demo Mode
+    </button>
+
+    <p class="fineprint">
+      <button id="forgotBtn" class="linklike" type="button">Forgot password?</button>
+      <span id="modeBadge">Demo mode until Firebase keys are added</span>
+    </p>
+
+  </section>
+</main>
+
+<!-- MAIN APP VIEW -->
+<main id="appView" class="app-wrap" hidden>
+
+  <header class="topbar">
+    <div class="brand"><img class="brand-icon" src="/icons/icon-192.png" alt=""> Digital Tasbeeh</div>
+
+    <div class="userbox">
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch theme" title="Switch theme">☀️</button>
+      <span id="modeBadge2" class="badge">Demo Mode</span>
+      <div id="userAvatar" class="avatar">?</div>
+
+      <button id="signOutBtn" class="icon-btn" type="button" aria-label="Sign out" title="Sign out">⏻</button>
+    </div>
+  </header>
+
+  <p id="userEmail" class="user-email"></p>
+
+  <!-- Independent game entry point; normal Tasbeeh remains below unchanged. -->
+  <section class="game-entry panel">
+    <div>
+      <h3>🎮 Game Mode</h3>
+      <p class="muted small">Explore a peaceful garden and discover Dhikr.</p>
+    </div>
+    <button id="openGameMode" class="btn primary" type="button">Enter Game Mode</button>
+  </section>
+
+  <!-- DHIKR PICKER -->
+  <section class="picker-wrap" aria-label="Choose dhikr">
+    <div id="dhikrChips" class="chips"></div>
+  </section>
+
+  <!-- CURRENT DHIKR -->
+  <section class="dhikr-info">
+    <p id="dhikrArabic" class="arabic" lang="ar" dir="rtl">سُبْحَانَ ٱللَّٰهِ</p>
+    <h2 id="dhikrTitle" class="dhikr-title">SubhanAllah</h2>
+    <p id="dhikrMeaning" class="muted">Glory be to Allah</p>
+  </section>
+
+  <!-- COUNTER -->
+  <section class="bead-zone">
+
+    <div class="tasbeeh-stage">
+      <button id="beadBtn" class="bead tasbeeh-bead-button" type="button" aria-label="Tap to count dhikr">
+        <span class="tasbeeh-orbit" aria-hidden="true">
+          <span class="orbit-glow"></span>
+          <span class="tasbeeh-beads" id="tasbeehBeads">
+            <span class="prayer-bead" style="--i:0"></span><span class="prayer-bead" style="--i:1"></span><span class="prayer-bead" style="--i:2"></span><span class="prayer-bead" style="--i:3"></span><span class="prayer-bead" style="--i:4"></span><span class="prayer-bead" style="--i:5"></span><span class="prayer-bead" style="--i:6"></span><span class="prayer-bead" style="--i:7"></span><span class="prayer-bead" style="--i:8"></span><span class="prayer-bead" style="--i:9"></span>
+          </span>
+        </span>
+        <span class="bead-inner">
+          <span class="count-caption">CURRENT COUNT</span>
+          <span id="countValue" class="count-value">0</span>
+          <span id="countTarget" class="count-target">of 33</span>
+          <span id="beadProgress" class="bead-progress">0/10</span>
+          <span class="tap-hint">Tap beads to count</span>
+        </span>
+      </button>
+      <div class="tasbeeh-tassel" aria-hidden="true"><span class="tassel-knot"></span><span class="tassel-cord"></span><span class="tassel-fringe"></span></div>
+    </div>
+
+    <p id="roundCompleteMsg" class="round-msg" hidden>
+      🎉 Round complete — Alhamdulillah!
+    </p>
+
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="controls">
+    <button id="decBtn" class="btn ctrl" type="button" aria-label="Decrease">− 1</button>
+    <button id="resetBtn" class="btn ctrl danger-outline" type="button">↺ Reset round</button>
+    <button id="resetAllBtn" class="btn ctrl" type="button">Reset all</button>
+  </section>
+
+  <!-- TARGET SETTINGS -->
+  <section class="panel">
+    <h3>🎯 Target per round</h3>
+
+    <div id="targetChips" class="chips small-chips">
+      <button class="chip" data-target="33" type="button">33</button>
+      <button class="chip" data-target="99" type="button">99</button>
+      <button class="chip" data-target="100" type="button">100</button>
+      <button class="chip" data-target="500" type="button">500</button>
+      <button class="chip" data-target="1000" type="button">1000</button>
+    </div>
+
+    <div class="toggles">
+      <label class="switch-row">
+        <span>🔊 Sound</span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+
+      <label class="switch-row">
+        <span>📳 Vibration</span>
+        <input id="vibToggle" type="checkbox" checked>
+      </label>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="stats">
+    <div class="stat">
+      <strong id="statRound">0</strong>
+      <span>Rounds done</span>
+    </div>
+
+    <div class="stat">
+      <strong id="statTotal">0</strong>
+      <span>Total dhikr</span>
+    </div>
+
+    <div class="stat">
+      <strong id="statDhikrs">0</strong>
+      <span>My dhikrs</span>
+    </div>
+  </section>
+
+  <!-- CUSTOM DHIKRS -->
+  <section class="panel">
+
+    <h3>📿 My Dhikrs <span class="muted small">(tap one to use it)</span></h3>
+
+    <div id="countersList" class="list"></div>
+
+    <p id="emptyState" class="empty" hidden>
+      No dhikrs yet — add your first below 👇
+    </p>
+
+    <form id="addForm" class="add-form">
+
+      <h4>Add a custom dhikr</h4>
+
+      <input id="newTitle" type="text" maxlength="80" placeholder="Name — e.g. Salat on the Prophet ﷺ" required>
+
+      <div class="row">
+        <input id="newArabic" type="text" maxlength="120" placeholder="Arabic (optional)" lang="ar">
+
+        <select id="newTarget" aria-label="Target">
+          <option value="33">33</option>
+          <option value="99" selected>99</option>
+          <option value="100">100</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+        </select>
+      </div>
+
+      <input id="newMeaning" type="text" maxlength="120" placeholder="Meaning (optional)">
+
+      <button class="btn primary big" type="submit">+ Add Dhikr</button>
+
+    </form>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="muted center footer">
+    <span id="dbInfo">Demo database: your browser (localStorage).</span>
+    <br>
+
+    Signed in as <span id="userEmailFooter"></span> ·
+
+    <button id="signOutBtn2" class="linklike" type="button">
+      Sign out
+    </button>
+  </footer>
+
+  <!-- Game Mode is a separate screen and does not share the Tasbeeh counter. -->
+  <section id="gameView" class="game-view journey-view" hidden aria-label="Journey of Dhikr game">
+    <div id="gameMenu" class="game-menu journey-menu">
+      <div class="game-menu-head">
+        <button id="gameBackHome" class="btn ghost" type="button">← Back to Tasbeeh</button>
+        <span class="game-kicker">A PEACEFUL DHIKR JOURNEY</span>
+      </div>
+      <div class="game-hero journey-hero">
+        <div class="game-hero-icon">🌿</div>
+        <h1>Journey of Dhikr</h1>
+        <p>Explore a peaceful garden, discover words of remembrance, and learn at your own pace.</p>
+      </div>
+      <div class="journey-preview-card">
+        <div class="journey-preview-scene" aria-hidden="true"><span>🌳</span><span>🕌</span><span>🌳</span></div>
+        <div class="journey-preview-copy">
+          <strong>Peaceful Garden</strong>
+          <span>World 1 · Free exploration</span>
+          <span id="journeySavedCount">0 of 8 Dhikr discoveries</span>
+        </div>
+      </div>
+      <div class="game-settings-card journey-settings">
+        <label>Dhikr to listen to
+          <select id="gameDhikr">
+            <option value="alham">الْحَمْدُ لِلَّهِ — Alhamdulillah</option>
+            <option value="akbar">اللَّهُ أَكْبَرُ — Allahu Akbar</option>
+            <option value="istighfar">أَسْتَغْفِرُ اللَّهَ — Astaghfirullah</option>
+          </select>
+        </label>
+        <div class="journey-audio-options">
+          <button id="gameAudioPreview" class="btn ghost" type="button">▶ Play Dhikr</button>
+          <button id="gameMute" class="btn ghost" type="button" aria-label="Mute Dhikr audio">🔊 Dhikr sound on</button>
+        </div>
+        <p id="gameAudioStatus" class="game-audio-status" role="status" aria-live="polite">Dhikr recitation plays only when you press the button.</p>
+        <button id="gamePlay" class="btn primary big" type="button">🌱 Enter the Garden</button>
+        <button id="gameInstructionsToggle" class="btn ghost big" type="button">How to explore</button>
+        <div id="gameInstructions" class="game-instructions" hidden>
+          <p>Walk freely through the garden. Use the on-screen direction pad or the WASD / arrow keys. Move close to a glowing Dhikr token or a wisdom board and press Interact.</p>
+          <p>Discoveries are saved separately on this device. Collecting a game token never changes your real Tasbeeh count.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameStage" class="journey-stage" hidden>
+      <div id="gameCanvasHost" class="game-canvas-host journey-canvas"></div>
+      <div class="journey-topbar">
+        <button id="journeyExit" class="game-round-btn" type="button" aria-label="Exit garden">←</button>
+        <div class="journey-progress"><strong id="gameCount">0 / 8</strong><span>Dhikr discoveries</span></div>
+        <button id="journeyAudioMute" class="game-round-btn" type="button" aria-label="Mute Dhikr audio">🔊</button>
+      </div>
+      <div class="journey-world-label">🌿 Peaceful Garden</div>
+      <div id="journeyPrompt" class="journey-prompt" role="status">Explore the garden and look for glowing tokens.</div>
+      <div id="journeyInfo" class="journey-info" hidden>
+        <button id="journeyInfoClose" class="journey-info-close" type="button" aria-label="Close">×</button>
+        <div id="journeyInfoType" class="journey-info-type">DHIKR DISCOVERY</div>
+        <div id="journeyInfoArabic" class="journey-info-arabic" lang="ar" dir="rtl"></div>
+        <h3 id="journeyInfoTitle"></h3>
+        <p id="journeyInfoMeaning"></p>
+        <p id="journeyInfoExtra" class="journey-info-extra"></p>
+        <button id="journeyInfoPlay" class="btn primary" type="button">▶ Listen to Dhikr</button>
+      </div>
+      <div class="journey-controls" aria-label="Movement controls">
+        <div class="journey-dpad">
+          <button class="journey-move up" data-move="forward" type="button" aria-label="Move forward">▲</button>
+          <button class="journey-move left" data-move="left" type="button" aria-label="Move left">◀</button>
+          <button class="journey-move down" data-move="back" type="button" aria-label="Move backward">▼</button>
+          <button class="journey-move right" data-move="right" type="button" aria-label="Move right">▶</button>
+        </div>
+        <button id="journeyInteract" class="journey-interact btn primary" type="button" disabled>Interact</button>
+      </div>
+      <div id="gameOverlay" class="game-overlay" hidden>
+        <div class="game-overlay-card">
+          <h2 id="gameOverlayTitle">Garden</h2>
+          <p id="gameOverlayText">Take a peaceful moment.</p>
+          <button id="gameOverlayPrimary" class="btn primary big" type="button">Continue</button>
+          <button id="gameOverlaySecondary" class="btn ghost big" type="button">Back to menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FIREBASE -->
+<script src="/firebase-config.js"></script>
+
+<!-- MAIN APPLICATION -->
+<script src="/app.js"></script>
+<script type="module" src="/game.js"></script>
+
+<!-- SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("/service-worker.js")
+      .then((registration) => {
+        console.log("Digital Tasbeeh Service Worker registered:", registration.scope);
+      })
+      .catch((error) => {
+        console.error("Service Worker registration failed:", error);
+      });
+
+  });
+}
+</script>
+
+</body>
+</html>
